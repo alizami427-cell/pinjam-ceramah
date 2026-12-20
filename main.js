@@ -1,7 +1,7 @@
 // Main renderer for "Pinjam Seratus, Balik Ceramah" — Blocky Toon 3D Shorts (1080x1920, 24fps)
 import * as THREE from 'three';
 import { clamp, lerp, seg, ss, eo } from '/core/lib.js';
-import { makePost } from '/core/three/post.js';
+import { makeFastDof } from './dof.js';
 import { DUR, FPS, EV, SHOTS, SHAKES, activeSpeaker } from './timeline.js';
 import { buildCharacter, poseDika, poseRaka } from './characters.js';
 import { buildWarkop } from './warkop.js';
@@ -9,6 +9,7 @@ import { drawOverlay, getVisibleTexts } from './overlay.js';
 
 const W = window.innerWidth || 1080;
 const H = window.innerHeight || 1920;
+const FAST_TEXT_ONLY = new URLSearchParams(location.search).get('fast') === '1';
 
 const stage = document.getElementById('stage');
 const ov = document.getElementById('ov');
@@ -96,15 +97,9 @@ raka.root.position.set(0.64, 0, 0.05);
 raka.root.rotation.y = -0.44;
 scene.add(raka.root);
 
-// Physical Depth of Field post-processing (ssaa: 1 for crisp 4x MSAA + SwiftShader CI reliability)
-const post = makePost(renderer, scene, camera, W, H, { ssaa: 1, ao: false });
-post.dof.maxCoc = 11;
-post.bloom.strength = 0.08;
-post.bloom.threshold = 1.25;
-post.vig.uniforms.amt.value = 0.22;
-post.vig.uniforms.warm.value = 0.28;
-post.vig.uniforms.contrast.value = 0.06;
-post.vig.uniforms.sat.value = 1.04;
+// Fast physical Depth of Field post-processing (crisp 4x MSAA full-res foreground + half-res spiral bokeh)
+const post = makeFastDof(renderer, scene, camera, W, H);
+post.dof.maxCoc = 11.5;
 
 // —— VOICE ENVELOPE FOR FRAME-ACCURATE LIP SYNC ——
 let voiceEnv = [];
@@ -265,14 +260,15 @@ window.EV = EV;
 window.TEXTS = getVisibleTexts;
 
 window.render = function render(t) {
+  if (FAST_TEXT_ONLY) return;
   const tc = clamp(t, 0, DUR);
   poseDika(dika, tc, getMouthOpen(tc, 'DIKA'));
   poseRaka(raka, tc, getMouthOpen(tc, 'RAKA'));
   updateProps(tc);
   updateCamera(tc);
 
-  // Render 3D scene with DoF + warm color grade
-  post.composer.render();
+  // Render 3D scene with physical DoF + warm warkop grade
+  post.render();
 
   // Project 3D anchors and draw 2D comic overlays + speaker-tag pop-in captions
   const anchors = {

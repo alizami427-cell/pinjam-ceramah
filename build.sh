@@ -17,9 +17,9 @@ mkdir -p "$HERE/out" "$HERE/stills"
 
 cd "$LIB"
 
-# Export events & check text/captions
+# Export events & check text/captions (fast=1 skips 3D WebGL inside readcheck loop)
 node core/render/events.mjs "$HERE" --size "$SIZE"
-node core/render/readcheck.mjs "$HERE" --size "$SIZE"
+node core/render/readcheck.mjs "$HERE" --size "$SIZE" --q "fast=1"
 
 # Build mixed audio (user's real voice + procedural marimba/pizzicato bed + comic SFX)
 "$LIB/.venv/bin/python" "$HERE/mix.py"
