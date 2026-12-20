@@ -86,6 +86,7 @@ jobs:
           name: pinjam-ceramah-final
           path: |
             pinjam-ceramah.mp4
-            captions.srt
+            poster.jpg
+            subtitles_id.srt
             out/contact_sheet.jpg
             stills/t_*.jpg

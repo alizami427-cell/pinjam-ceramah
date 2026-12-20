@@ -40,10 +40,11 @@ node core/render/video.mjs "$HERE" --size "$SIZE" --fps "$FPS" --workers "$WORKE
 # Master to -14 LUFS with subtle film grain (1)
 sh core/render/mux.sh "$HERE/out/video.mp4" "$HERE/out/mix.wav" "$HERE/pinjam-ceramah.mp4" "$FPS" 1
 
-# Also produce key contact sheet for QA
+# Also produce key contact sheet & poster.jpg for QA & delivery
 node core/render/still.mjs "$HERE" \
   00.4 01.8 10.2 17.6 19.2 20.9 29.0 32.0 34.3 35.1 40.9 44.4 48.3 50.5 \
   --size "$SIZE" --out "$HERE/stills"
+cp "$HERE/stills/t_48.3.jpg" "$HERE/poster.jpg"
 "$LIB/.venv/bin/python" core/render/sheet.py "$HERE/out/contact_sheet.jpg" \
   "$HERE"/stills/t_*.jpg --cols 7 --w 300
 

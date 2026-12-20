@@ -115,81 +115,81 @@ export const SHOTS = [
   // 0: Opening two-shot establishing warm warkop (0.0 - 0.82)
   {
     id: 'open_two', t0: 0.00, t1: 0.82,
-    pos: [0.0, 1.48, 4.15], target: [0.0, 1.18, 0.05], fov: 44, focus: 4.10, aper: 5.5,
+    pos: [0.0, 1.48, 4.40], target: [0.0, 1.16, 0.05], fov: 45, focus: 4.35, aper: 5.5,
   },
   // 1: Dika asking for his 50k back (0.82 - 3.92)
   {
     id: 'dika_nagih', t0: 0.82, t1: 3.92,
-    pos: [-0.20, 1.46, 2.18], target: [-0.62, 1.24, 0.05], fov: 38, focus: 2.18, aper: 7.0,
-    whip: { fromPos: [0.0, 1.48, 3.30], fromTarget: [-0.30, 1.22, 0.05], fromFov: 42, dur: 0.24 },
+    pos: [-0.18, 1.45, 2.48], target: [-0.60, 1.20, 0.05], fov: 39, focus: 2.48, aper: 6.8,
+    whip: { fromPos: [0.0, 1.48, 3.55], fromTarget: [-0.28, 1.20, 0.05], fromFov: 43, dur: 0.24 },
   },
   // 2: Raka chill sip & motivator speech (3.92 - 11.45) — slow confident push-in during "ilusi duniawi"
   {
     id: 'raka_motivator', t0: 3.92, t1: 11.45,
-    pos: [0.22, 1.46, 2.22], target: [0.62, 1.24, 0.05], fov: 38, focus: 2.22, aper: 7.0,
-    driftPos: [-0.08, 0.02, -0.36], driftTarget: [0.02, 0.04, 0], driftFov: -3,
+    pos: [0.18, 1.45, 2.52], target: [0.60, 1.20, 0.05], fov: 39, focus: 2.52, aper: 6.8,
+    driftPos: [-0.05, 0.01, -0.34], driftTarget: [0.02, 0.03, 0], driftFov: -2.0,
   },
   // 3: Dika deadpan disbelief (11.45 - 14.55)
   {
     id: 'dika_ilusi', t0: 11.45, t1: 14.55,
-    pos: [-0.22, 1.45, 2.10], target: [-0.63, 1.24, 0.05], fov: 37, focus: 2.10, aper: 7.5,
+    pos: [-0.20, 1.45, 2.42], target: [-0.62, 1.20, 0.05], fov: 39, focus: 2.42, aper: 7.2,
   },
   // 4: Raka preaching "latihan ikhlas!" (14.55 - 18.45)
   {
     id: 'raka_ikhlas', t0: 14.55, t1: 18.45,
-    pos: [0.20, 1.46, 2.02], target: [0.63, 1.25, 0.05], fov: 37, focus: 2.02, aper: 7.5,
-    whip: { fromPos: [0.24, 1.46, 2.38], fromTarget: [0.62, 1.24, 0.05], fromFov: 39, dur: 0.22 },
+    pos: [0.18, 1.45, 2.38], target: [0.61, 1.22, 0.05], fov: 39, focus: 2.38, aper: 7.2,
+    whip: { fromPos: [0.22, 1.45, 2.72], fromTarget: [0.60, 1.20, 0.05], fromFov: 41, dur: 0.22 },
   },
-  // 5: NATIVE MOVE 1 — PANIC ZOOM-IN on Dika (18.45 - 21.75)
+  // 5: NATIVE MOVE 1 — PANIC ZOOM-IN on Dika (18.45 - 21.75) — full head + sweat drops + ?! inside frame!
   {
     id: 'dika_panic_zoom', t0: 18.45, t1: 21.75,
-    pos: [-0.36, 1.48, 1.48], target: [-0.64, 1.32, 0.05], fov: 34, focus: 1.48, aper: 9.0,
-    whip: { fromPos: [-0.18, 1.46, 2.45], fromTarget: [-0.60, 1.24, 0.05], fromFov: 40, dur: 0.24 },
+    pos: [-0.30, 1.47, 2.04], target: [-0.62, 1.25, 0.05], fov: 37, focus: 2.04, aper: 8.6,
+    whip: { fromPos: [-0.14, 1.45, 2.85], fromTarget: [-0.58, 1.20, 0.05], fromFov: 41, dur: 0.24 },
   },
   // 6: Raka munching gorengan & ordering 20k more (21.75 - 30.85)
   {
     id: 'raka_gorengan', t0: 21.75, t1: 30.85,
-    pos: [0.16, 1.45, 2.28], target: [0.56, 1.20, 0.08], fov: 39, focus: 2.28, aper: 6.8,
+    pos: [0.14, 1.44, 2.58], target: [0.54, 1.18, 0.08], fov: 40, focus: 2.58, aper: 6.5,
   },
   // 7: NATIVE MOVE 2 — SPEAKER-TAG FLIP: Dika eerily calm & sweet (30.85 - 33.92)
   {
     id: 'dika_calm_flip', t0: 30.85, t1: 33.92,
-    pos: [-0.22, 1.45, 2.04], target: [-0.63, 1.26, 0.05], fov: 36, focus: 2.04, aper: 7.8,
-    whip: { fromPos: [-0.15, 1.46, 2.35], fromTarget: [-0.60, 1.24, 0.05], fromFov: 38, dur: 0.18 },
+    pos: [-0.20, 1.45, 2.36], target: [-0.62, 1.22, 0.05], fov: 38, focus: 2.36, aper: 7.4,
+    whip: { fromPos: [-0.14, 1.45, 2.68], fromTarget: [-0.58, 1.20, 0.05], fromFov: 40, dur: 0.18 },
   },
-  // 8: NATIVE MOVE 3 — SILENT BEAT! Tight on Raka frozen with gorengan (33.92 - 34.78)
+  // 8: NATIVE MOVE 3 — SILENT BEAT! Tight on Raka frozen with gorengan visible in hand (33.92 - 34.78)
   {
     id: 'raka_silent_beat', t0: 33.92, t1: 34.78,
-    pos: [0.34, 1.47, 1.56], target: [0.64, 1.32, 0.05], fov: 35, focus: 1.56, aper: 8.8,
+    pos: [0.24, 1.46, 2.12], target: [0.58, 1.24, 0.08], fov: 38, focus: 2.12, aper: 8.4,
   },
   // 9: THE TWIST — Dika cheerfully calling "MAS!" off-screen (34.78 - 38.42)
   {
     id: 'dika_mas_twist', t0: 34.78, t1: 38.42,
-    pos: [-0.12, 1.46, 2.25], target: [-0.56, 1.24, 0.06], fov: 39, focus: 2.25, aper: 6.8,
-    whip: { fromPos: [-0.28, 1.48, 1.85], fromTarget: [-0.62, 1.28, 0.05], fromFov: 36, dur: 0.20 },
+    pos: [-0.10, 1.45, 2.58], target: [-0.56, 1.20, 0.06], fov: 40, focus: 2.58, aper: 6.6,
+    whip: { fromPos: [-0.24, 1.46, 2.22], fromTarget: [-0.60, 1.24, 0.05], fromFov: 38, dur: 0.20 },
   },
-  // 10: Quick two-shot / reaction angle as Dika finishes "catat atas nama Raka, ya!" (38.42 - 40.48)
+  // 10: Two-shot reaction as Dika finishes "catat atas nama Raka, ya!" (38.42 - 40.48)
   {
     id: 'twist_two_shot', t0: 38.42, t1: 40.48,
-    pos: [0.02, 1.46, 3.65], target: [0.02, 1.20, 0.05], fov: 43, focus: 3.65, aper: 5.5,
+    pos: [0.02, 1.46, 4.15], target: [0.02, 1.18, 0.05], fov: 45, focus: 4.15, aper: 5.2,
   },
-  // 11: TOTAL PANIC — Tight close-up on Raka "HAH?! Dompetku aja ketinggalan!" (40.48 - 45.18)
+  // 11: TOTAL PANIC — Close-up on Raka "HAH?! Dompetku aja ketinggalan!" (40.48 - 45.18)
   {
     id: 'raka_total_panic', t0: 40.48, t1: 45.18,
-    pos: [0.36, 1.48, 1.42], target: [0.64, 1.33, 0.05], fov: 34, focus: 1.42, aper: 9.2,
-    whip: { fromPos: [0.22, 1.46, 2.30], fromTarget: [0.62, 1.26, 0.05], fromFov: 39, dur: 0.18 },
+    pos: [0.30, 1.47, 2.02], target: [0.62, 1.26, 0.05], fov: 37, focus: 2.02, aper: 8.8,
+    whip: { fromPos: [0.18, 1.45, 2.75], fromTarget: [0.60, 1.22, 0.05], fromFov: 41, dur: 0.18 },
   },
-  // 12: PUNCHLINE CALLBACK — Dika lifts Raka's jumbo iced coffee smugly (45.18 - 49.20)
+  // 12: PUNCHLINE CALLBACK — Dika winking while lifting Raka's jumbo iced coffee RIGHT IN FRAME! (45.18 - 49.20)
   {
     id: 'dika_callback', t0: 45.18, t1: 49.20,
-    pos: [-0.22, 1.46, 1.98], target: [-0.58, 1.26, 0.08], fov: 36, focus: 1.98, aper: 8.0,
-    driftPos: [-0.08, 0.02, -0.22], driftTarget: [-0.04, 0.04, 0], driftFov: -2,
+    pos: [-0.08, 1.44, 2.56], target: [-0.46, 1.22, 0.12], fov: 40, focus: 2.52, aper: 7.4,
+    driftPos: [-0.06, 0.01, -0.22], driftTarget: [-0.04, 0.03, 0], driftFov: -1.5,
   },
   // 13: FINAL SCREAM & FREEZE HOLD — Raka "WEH, DIK—!!" (49.20 - 51.60)
   {
     id: 'raka_final_scream', t0: 49.20, t1: 51.65,
-    pos: [0.38, 1.49, 1.36], target: [0.64, 1.35, 0.05], fov: 33, focus: 1.36, aper: 9.5,
-    whip: { fromPos: [0.24, 1.46, 2.25], fromTarget: [0.62, 1.26, 0.05], fromFov: 39, dur: 0.16 },
+    pos: [0.32, 1.48, 1.96], target: [0.62, 1.27, 0.05], fov: 37, focus: 1.96, aper: 9.0,
+    whip: { fromPos: [0.18, 1.45, 2.70], fromTarget: [0.60, 1.22, 0.05], fromFov: 41, dur: 0.16 },
   },
 ];
 

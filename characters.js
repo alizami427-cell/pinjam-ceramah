@@ -96,16 +96,14 @@ export function buildCharacter({
   addToonMesh(torsoVisual, bevelBox(0.56, 0.56, 0.36, 0.07), shirtMat, { outline });
 
   if (innerHex) {
-    // Open overshirt look (Raka): crisp off-white inner t-shirt panel + dark shirt placket edge
-    addToonMesh(torsoVisual, bevelBox(0.22, 0.55, 0.05, 0.015), toonMat(innerHex), {
+    // Open overshirt look (Raka): crisp off-white inner t-shirt panel + neat symmetric V-collar
+    addToonMesh(torsoVisual, bevelBox(0.24, 0.54, 0.05, 0.015), toonMat(innerHex), {
       outline: outline * 0.6, pos: [0, 0.0, 0.168],
     });
-    // Left & right open lapels
-    for (const sx of [-0.15, 0.15]) {
-      addToonMesh(torsoVisual, bevelBox(0.11, 0.16, 0.06, 0.02), shirtMat, {
-        outline: outline * 0.7, pos: [sx, 0.21, 0.17], rot: [0, 0, sx * -0.5],
-      });
-    }
+    // Clean symmetric shirt collar around neck
+    addToonMesh(torsoVisual, bevelBox(0.32, 0.09, 0.28, 0.025), shirtMat, {
+      outline: outline * 0.75, pos: [0, 0.27, -0.01],
+    });
   } else {
     // Neat polo collar + pocket (Dika)
     addToonMesh(torsoVisual, bevelBox(0.30, 0.10, 0.28, 0.03), collarMat, {
@@ -351,10 +349,10 @@ export function poseDika(rig, t, mouthOpen) {
     headRy = 0.10;
     headRz = 0.07;
     const lift = eo(seg(t, 45.25, 45.75));
-    // Left arm reaches & lifts Raka's jumbo iced coffee up proudly!
-    lShX = lerp(-0.65, -1.35, lift);
-    lShZ = lerp(0.15, 0.12, lift);
-    lElX = lerp(-0.65, -0.78, lift);
+    // Left arm reaches & lifts Raka's jumbo iced coffee up cleanly in front of Dika's chest/shoulder so BOTH are in frame!
+    lShX = lerp(-0.65, -1.42, lift);
+    lShZ = lerp(0.15, -0.14, lift);
+    lElX = lerp(-0.65, -0.92, lift);
     rShX = -0.60; rShZ = -0.22; rElX = -0.82;
   }
 
@@ -463,8 +461,8 @@ export function poseRaka(rig, t, mouthOpen) {
     headRz = 0.02;
     // Explicit comedic slow single blink at 34.22 - 34.48s!
     blink = (t >= 34.22 && t <= 34.48) ? Math.sin(seg(t, 34.22, 34.48) * Math.PI) : 0;
-    // Frozen arm with gorengan suspended mid-air
-    rShX = -1.35; rShZ = -0.14; rElX = -1.22;
+    // Frozen arm with golden gorengan suspended clearly beside Raka's chin in frame!
+    rShX = -1.62; rShZ = 0.04; rElX = -1.28;
     lShX = -0.52; lShZ = 0.14; lElX = -0.68;
   } else if (t < 40.48) {
     // Realization dawning while Dika talks to cashier!

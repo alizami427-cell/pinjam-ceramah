@@ -51,21 +51,22 @@ export class FaceRig {
     const c = this.ctx;
     c.clearRect(0, 0, 512, 512);
 
-    // Subtle dread/gloom forehead shadow for panic / annoyance beats
+    // Soft dread/gloom forehead shadow for panic / annoyance beats
     if (qGloom > 0.01) {
-      const grad = c.createLinearGradient(0, 10, 0, 270);
-      grad.addColorStop(0, `rgba(42, 54, 82, ${0.58 * qGloom})`);
-      grad.addColorStop(0.7, `rgba(42, 54, 82, ${0.22 * qGloom})`);
-      grad.addColorStop(1, 'rgba(42, 54, 82, 0)');
+      const grad = c.createLinearGradient(0, 20, 0, 215);
+      grad.addColorStop(0, `rgba(45, 58, 88, ${0.38 * qGloom})`);
+      grad.addColorStop(0.65, `rgba(45, 58, 88, ${0.14 * qGloom})`);
+      grad.addColorStop(1, 'rgba(45, 58, 88, 0)');
       c.fillStyle = grad;
-      c.fillRect(10, 10, 492, 270);
-      // Vertical manga gloom lines
-      c.strokeStyle = `rgba(35, 27, 20, ${0.42 * qGloom})`;
-      c.lineWidth = 4;
-      for (let x = 58; x <= 454; x += 26) {
+      c.fillRect(24, 20, 464, 195);
+      // Clean subtle vertical manga gloom ticks
+      c.strokeStyle = `rgba(35, 27, 20, ${0.26 * qGloom})`;
+      c.lineWidth = 3;
+      c.lineCap = 'round';
+      for (let x = 76; x <= 436; x += 32) {
         c.beginPath();
-        c.moveTo(x, 22);
-        c.lineTo(x, 125 + ((x * 17) % 45));
+        c.moveTo(x, 38);
+        c.lineTo(x, 86 + ((x * 13) % 34));
         c.stroke();
       }
     }
@@ -273,10 +274,11 @@ export class FaceRig {
     const isHappy = ['smug', 'motivator', 'zen', 'sweet_sly', 'wink'].includes(expr);
     const isShock = expr === 'shock' || expr === 'wide';
 
-    if (isBigYell && (open > 0.08 || expr === 'horror')) {
-      // Big cartoon shouting / horrified mouth!
-      const mw = 74 + open * 30;
-      const mh = 36 + open * 50;
+    if (isBigYell) {
+      // Big cartoon shouting / horrified mouth (stays dramatically open/tense even on brief pauses between words!)
+      const yellOpen = Math.max(open, expr === 'horror' ? 0.65 : 0.42);
+      const mw = 68 + yellOpen * 32;
+      const mh = 34 + yellOpen * 48;
       c.fillStyle = '#5a1a1d';
       c.strokeStyle = INK;
       c.lineWidth = 10;

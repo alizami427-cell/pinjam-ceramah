@@ -136,6 +136,9 @@ function drawSpeakerIcon(c, x, y, r, color) {
 
 export function drawOverlay(c, W, H, t, anchors) {
   c.clearRect(0, 0, W, H);
+  // Force Chromium SwiftShader compositor to flush cleared transparent frames (prevents stale caption buffer ghosts on silent beats!)
+  c.fillStyle = 'rgba(35, 27, 20, 0.02)';
+  c.fillRect(0, 0, 2, 2);
 
   // —— 1. COMIC SPEED LINES on peak shock / panic beats ——
   if (t >= 20.66 && t <= 21.55) {
@@ -150,62 +153,66 @@ export function drawOverlay(c, W, H, t, anchors) {
   // —— 2. COMIC 2D REACTION SYMBOLS (projected from 3D character anchors!) ——
   // Dika panic zoom-in sweat drops (18.65 - 21.65)
   if (t >= 18.65 && t <= 21.65 && anchors.dikaSweat) {
-    const p = anchors.dikaSweat;
+    const px = clamp(anchors.dikaSweat.x, 220, W - 180);
+    const py = clamp(anchors.dikaSweat.y, 260, 820);
     const s1 = back(seg(t, 18.68, 18.92), 1.8) * (1 - seg(t, 21.45, 21.65));
     const slide1 = seg(t, 18.75, 21.65) * 42;
-    drawSweatDrop(c, p.x + 25, p.y - 10 + slide1, s1 * 1.12);
+    drawSweatDrop(c, px + 30, py + 15 + slide1, s1 * 1.15);
 
     if (t >= 19.88) {
       const s2 = back(seg(t, 19.90, 20.12), 1.8) * (1 - seg(t, 21.45, 21.65));
       const slide2 = seg(t, 19.95, 21.65) * 32;
-      drawSweatDrop(c, p.x + 88, p.y + 42 + slide2, s2 * 0.78);
+      drawSweatDrop(c, px + 92, py + 72 + slide2, s2 * 0.82);
     }
     if (t >= 20.66) {
       const sb = back(seg(t, 20.66, 20.86), 2.0);
-      drawShockBadge(c, p.x - 240, p.y - 95, '?!', sb * 0.95, -0.18, '#ff6854');
+      drawShockBadge(c, clamp(px - 520, 145, 320), clamp(py - 40, 210, 480), '?!', sb * 1.05, -0.18, '#ff594d');
     }
   }
 
   // Raka motivator sparkles (9.58 - 11.25 and 17.32 - 18.35)
   if (((t >= 9.58 && t <= 11.25) || (t >= 17.32 && t <= 18.35)) && anchors.rakaTop) {
-    const p = anchors.rakaTop;
+    const px = clamp(anchors.rakaTop.x, 320, W - 320);
+    const py = clamp(anchors.rakaTop.y, 220, 520);
     const t0 = t < 13 ? 9.58 : 17.32;
     const t1 = t < 13 ? 11.25 : 18.35;
     const env = Math.min(eo(seg(t, t0, t0 + 0.18)), 1 - seg(t, t1 - 0.18, t1));
     const offsets = [
-      [-190, 40, 34, 0.0],
-      [185, 20, 40, 0.4],
-      [-140, 170, 24, 0.8],
-      [165, 165, 28, 1.2],
+      [-260, 75, 38, 0.0],
+      [255, 55, 44, 0.4],
+      [-210, 240, 26, 0.8],
+      [225, 235, 30, 1.2],
     ];
     for (const [ox, oy, rad, ph] of offsets) {
-      const pulse = 0.82 + 0.25 * Math.sin(t * 9 + ph * 3);
-      drawSparkle(c, p.x + ox, p.y + oy, rad * env * pulse, t * 1.5 + ph, '#ffe066', env);
+      const pulse = 0.84 + 0.24 * Math.sin(t * 9 + ph * 3);
+      drawSparkle(c, px + ox, py + oy, rad * env * pulse, t * 1.5 + ph, '#ffe066', env);
     }
   }
 
   // Dika callback sparkles ("LATIHAN IKHLAS!" 48.05 - 49.15)
   if (t >= 48.05 && t <= 49.15 && anchors.dikaTop) {
-    const p = anchors.dikaTop;
+    const px = clamp(anchors.dikaTop.x, 280, W - 280);
+    const py = clamp(anchors.dikaTop.y, 220, 520);
     const env = Math.min(eo(seg(t, 48.05, 48.22)), 1 - seg(t, 48.95, 49.15));
-    for (const [ox, oy, rad, ph] of [[-185, 35, 38, 0], [185, 25, 44, 0.5], [155, 150, 28, 1.1]]) {
-      drawSparkle(c, p.x + ox, p.y + oy, rad * env, t * 2 + ph, '#6ef7e6', env);
+    for (const [ox, oy, rad, ph] of [[-230, 65, 40, 0], [240, 55, 46, 0.5], [190, 210, 30, 1.1]]) {
+      drawSparkle(c, px + ox, py + oy, rad * env, t * 2 + ph, '#6ef7e6', env);
     }
   }
 
   // Raka TOTAL PANIC sweat drops & shock marks (40.62 - 45.10 and 49.30 - 51.60)
   if (((t >= 40.62 && t <= 45.10) || (t >= 49.30 && t <= 51.60)) && anchors.rakaSweat) {
-    const p = anchors.rakaSweat;
+    const px = clamp(anchors.rakaSweat.x, 260, W - 180);
+    const py = clamp(anchors.rakaSweat.y, 270, 820);
     const isFinal = t >= 49.0;
     const t0 = isFinal ? 49.32 : 40.64;
     const s1 = back(seg(t, t0, t0 + 0.18), 2.0);
     const bounce = isFinal && t > 50.25 ? 0 : Math.sin(t * 22) * 8;
-    drawSweatDrop(c, p.x + 28, p.y - 25 + bounce, s1 * 1.25);
-    drawSweatDrop(c, p.x + 102, p.y + 38 - bounce * 0.7, s1 * 0.90);
-    drawSweatDrop(c, p.x - 320, p.y + 20 + bounce * 0.5, s1 * 0.95);
+    drawSweatDrop(c, px + 26, py + 10 + bounce, s1 * 1.25);
+    drawSweatDrop(c, px + 96, py + 76 - bounce * 0.7, s1 * 0.90);
+    drawSweatDrop(c, clamp(px - 620, 115, 240), py + 65 + bounce * 0.5, s1 * 0.92);
 
     const badge = isFinal ? '!!' : '?!';
-    drawShockBadge(c, p.x - 290, p.y - 115, badge, s1 * 1.12, -0.22, '#ff594d');
+    drawShockBadge(c, clamp(px - 560, 155, 290), clamp(py - 55, 220, 460), badge, s1 * 1.18, -0.20, '#ff594d');
   }
 
   // —— 3. MOBILE-FIRST SPEAKER-TAG POP-IN CAPTIONS (safe zone y ≈ 1320 - 1465 px) ——
@@ -232,18 +239,18 @@ export function drawOverlay(c, W, H, t, anchors) {
     }
 
     const centerX = W * 0.5 + sx;
-    const pillY = 1318 + sy; // ~68.6% height
-    const textY = 1412 + sy; // ~73.5% height (well above bottom 18% UI safe line at 1574px!)
+    const pillY = 1362 + sy; // ~70.9% height
+    const textY = 1466 + sy; // ~76.4% height (still well above bottom 18% UI safe line at 1574px!)
 
     c.save();
     c.globalAlpha = exitAlpha;
 
     // Speaker Tag Pill Badge centered directly above caption
-    const pillFont = '700 32px "Fredoka", sans-serif';
+    const pillFont = '700 35px "Fredoka", sans-serif';
     c.font = pillFont;
     const nameW = c.measureText(sp.name).width;
-    const pillW = nameW + 84;
-    const pillH = 54;
+    const pillW = nameW + 92;
+    const pillH = 60;
     const pillScale = back(clamp(dt / 0.16), 1.5);
 
     c.save();
@@ -257,17 +264,17 @@ export function drawOverlay(c, W, H, t, anchors) {
     roundRectPath(c, -pillW / 2, -pillH / 2, pillW, pillH, pillH / 2);
     c.fillStyle = sp.color;
     c.fill();
-    c.lineWidth = 5;
+    c.lineWidth = 5.5;
     c.strokeStyle = INK;
     c.stroke();
 
     // Mini speaker icon + speaker name
-    drawSpeakerIcon(c, -pillW / 2 + 30, 0, 12, sp.text);
+    drawSpeakerIcon(c, -pillW / 2 + 34, 0, 13, sp.text);
     c.font = pillFont;
     c.fillStyle = sp.text;
     c.textAlign = 'left';
     c.textBaseline = 'middle';
-    c.fillText(sp.name, -pillW / 2 + 54, 1);
+    c.fillText(sp.name, -pillW / 2 + 60, 1);
     c.restore();
 
     // Main Pop-In Dialogue Text (1-3 words, bold geometric sans, dark outline, punch highlight)
@@ -275,7 +282,7 @@ export function drawOverlay(c, W, H, t, anchors) {
     c.translate(centerX, textY);
     c.scale(popScale, popScale);
 
-    const fontSize = activeCap.big ? 86 : 74;
+    const fontSize = activeCap.big ? 96 : 82;
     c.font = `700 ${fontSize}px "Fredoka", "Lilita One", sans-serif`;
     c.textAlign = 'left';
     c.textBaseline = 'middle';

@@ -1,5 +1,6 @@
 out/
 stills/
+qa_stage*/
 *.mp4
 events.json
 .DS_Store
