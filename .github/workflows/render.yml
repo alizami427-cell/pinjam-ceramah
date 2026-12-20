@@ -1,0 +1,91 @@
+name: Render Pinjam Ceramah (Blocky Toon 3D Shorts)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Render mode: stills (fast visual QA) or full (complete 1080x1920 24fps MP4)'
+        required: true
+        default: 'stills'
+        type: choice
+        options:
+          - stills
+          - full
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEMO_ANGLE: swiftshader
+      LEMO_OPUSCAR_HOME: ${{ github.workspace }}/.lemo-opuscar
+      LIB: ${{ github.workspace }}/.lemo-opuscar
+      WORKERS: 4
+    steps:
+      - name: Checkout film project
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22 & Python 3.12
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install static ffmpeg 7.1 (required by mux.sh)
+        run: |
+          curl -sSL "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz" -o /tmp/ffmpeg.tar.xz
+          tar -xf /tmp/ffmpeg.tar.xz -C /tmp
+          sudo cp /tmp/ffmpeg-n7.1-latest-linux64-gpl-7.1/bin/ffmpeg /usr/local/bin/ffmpeg
+          sudo cp /tmp/ffmpeg-n7.1-latest-linux64-gpl-7.1/bin/ffprobe /usr/local/bin/ffprobe
+          ffmpeg -version | head -2
+
+      - name: Clone Lemo-Opuscar library (sparse core)
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch main https://github.com/lemomo-ai/lemo-opuscar.git "$LIB"
+          (cd "$LIB" && git sparse-checkout set --no-cone '/*' '!/styles/*/demo/' '!/styleboard/' '!/docs/readme/' '!/docs/cover.jpg' '!/styles/*/poster.jpg')
+
+      - name: Cache Lemo-Opuscar core dependencies
+        id: cache-lemo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/ms-playwright
+            .lemo-opuscar/node_modules
+            .lemo-opuscar/.venv
+          key: lemo-core-v1-${{ hashFiles('.lemo-opuscar/package-lock.json', '.lemo-opuscar/requirements.txt') }}
+
+      - name: Install Lemo-Opuscar core deps (Three.js, Playwright headless chromium, Python core)
+        run: |
+          sh "$LIB/plugin/skills/lemo-opuscar/scripts/setup.sh" deps
+
+      - name: Install Playwright system libs (for Chromium on Ubuntu)
+        run: |
+          (cd "$LIB" && sudo env "PATH=$PATH" node node_modules/playwright-core/cli.js install-deps chromium-headless-shell)
+
+      - name: Render (${{ inputs.mode }})
+        run: |
+          chmod +x build.sh
+          sh build.sh "${{ inputs.mode }}"
+
+      - name: Upload QA stills & contact sheet
+        if: inputs.mode == 'stills'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-stills
+          path: |
+            out/contact_sheet.jpg
+            stills/t_*.jpg
+            out/mix.wav
+
+      - name: Upload final mastered video
+        if: inputs.mode == 'full'
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinjam-ceramah-final
+          path: |
+            pinjam-ceramah.mp4
+            captions.srt
+            out/contact_sheet.jpg
+            stills/t_*.jpg
